@@ -1,0 +1,10 @@
+name: RTL regression
+on: [push, pull_request]
+jobs:
+  rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator g++ make
+      - run: verilator --cc --exe --build --top-module soc rtl/soc.sv rtl/rv32_alu.sv tests/soc_test.cpp
+      - run: ./obj_dir/Vsoc
