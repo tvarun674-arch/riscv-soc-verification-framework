@@ -9,7 +9,7 @@ always_ff @(posedge clk) begin
   else begin remaining<=remaining-1;rd_addr<=rd_addr+1;wr_addr<=wr_addr+1;end
  end else if(start) begin
   done<=0;error<=0;
-  if(count==0 || {1'b0,src}+{1'b0,count}>64 || {1'b0,dst}+{1'b0,count}>64 || (dst>src && {1'b0,dst}<{1'b0,src}+{1'b0,count})) error<=1;
+  if(count==0 || {2'b0,src}+{1'b0,count}>8'd64 || {2'b0,dst}+{1'b0,count}>8'd64 || (dst>src && {2'b0,dst}<{2'b0,src}+{1'b0,count})) error<=1;
   else begin busy<=1;remaining<=count;rd_addr<=src;wr_addr<=dst;end
  end
 end
